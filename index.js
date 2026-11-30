@@ -5,7 +5,7 @@ let segons = Number(prompt("Introdueix els segons"));
 function validarHora() {
     while (hora < 0 || hora >= 24) {
         hora = Number(prompt("Introdueix una hora"));
-        return hora
+        hora = Number(prompt("ERROR:La hora no es valida"))
     }
 }
 
@@ -23,5 +23,16 @@ function validarSegons() {
         return segons
     }
 }
+
 setZero(3)
 
+function setZero(number) {
+    if (number < 10) {
+        return "0" + number;
+    }
+    return String(number);
+}
+validarHora();
+validarMinuts();
+validarSegons();
+alert(`La hora és ${setZero(hora)}:${setZero(minuts)}:${setZero(segons)}`);
